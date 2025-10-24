@@ -1,11 +1,9 @@
-
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Calculadora Técnica de Marón — FIX</title>
+  <title>Calculadora Técnica de Marón — Versión Completa</title>
   <style>
     body{font-family:Arial,Helvetica,sans-serif;background:#f6f9fc;color:#111;padding:18px}
     h1{font-size:20px;margin-bottom:8px}
@@ -19,241 +17,166 @@
   </style>
 </head>
 <body>
-  <h1>Calculadora Técnica de Marón — FIX</h1>
+  <h1>Calculadora Técnica de Marón — Versión Completa</h1>
 
   <div class="card">
-    <div class="row">
-      <div>
-        <label>Zona anatómica (seleccionar)</label>
-        <select id="zona">
-          <option value="">-- seleccionar --</option>
-          <!-- uso data-esp y data-cz para evitar ambigüedad -->
-          <option data-esp="18" data-cz="1.5">Cráneo — Frente (18 cm)</option>
-          <option data-esp="16" data-cz="1.5">Cráneo — Perfil (16 cm)</option>
-          <option data-esp="22" data-cz="0.2">Tórax — Frente (22 cm)</option>
-          <option data-esp="30" data-cz="0.2">Tórax — Perfil (30 cm)</option>
-          <option data-esp="16" data-cz="1.5">Silla Turca (16 cm)</option>
-          <option data-esp="22" data-cz="1.5">Senos Paranasales (22 cm)</option>
-          <option data-esp="8"  data-cz="2">Codo (8 cm)</option>
-          <option data-esp="10" data-cz="2">Húmero (10 cm)</option>
-          <option data-esp="22" data-cz="1.5">Pelvis (22 cm)</option>
-          <option data-esp="16" data-cz="2">Fémur — Frente (16 cm)</option>
-          <option data-esp="18" data-cz="2">Fémur — Perfil (18 cm)</option>
-          <option data-esp="4"  data-cz="2">Mano (4 cm)</option>
-          <option data-esp="3"  data-cz="2">Dedos (3 cm)</option>
-          <option data-esp="10" data-cz="2">Rodilla (10 cm)</option>
-          <option data-esp="8"  data-cz="2">Tobillo (8 cm)</option>
-          <option data-esp="5"  data-cz="2">Pie (5 cm)</option>
-          <option data-esp="22" data-cz="1.5">Columna lumbar — Frente (22 cm)</option>
-        </select>
-      </div>
+    <label>Zona anatómica (seleccionar)</label>
+    <select id="zona">
+      <option value="">-- seleccionar --</option>
+      <optgroup label="Cráneo">
+        <option data-esp="18" data-cz="2">Frente (18 cm)</option>
+        <option data-esp="16" data-cz="2">Perfil (16 cm)</option>
+        <option data-esp="22" data-cz="2">Town (22 cm)</option>
+      </optgroup>
+      <optgroup label="Senos / Silla">
+        <option data-esp="22" data-cz="2">Senos Paranasales (22 cm)</option>
+        <option data-esp="16" data-cz="2">Silla Turca (16 cm)</option>
+      </optgroup>
+      <optgroup label="Tórax">
+        <option data-esp="22" data-cz="0.2">Frente (22 cm)</option>
+        <option data-esp="30" data-cz="0.2">Perfil (30 cm)</option>
+        <option data-esp="30" data-cz="0.2">Oblicua (30 cm)</option>
+      </optgroup>
+      <optgroup label="Raquis cervical">
+        <option data-esp="14" data-cz="2">Frente (14 cm)</option>
+        <option data-esp="18" data-cz="2">Perfil (18 cm)</option>
+        <option data-esp="16" data-cz="2">Oblicua (16 cm)</option>
+      </optgroup>
+      <optgroup label="Raquis dorsal">
+        <option data-esp="22" data-cz="2">Frente (22 cm)</option>
+        <option data-esp="34" data-cz="2">Perfil (34 cm)</option>
+      </optgroup>
+      <optgroup label="Raquis lumbo-sacro">
+        <option data-esp="22" data-cz="1.5">Frente (22 cm)</option>
+        <option data-esp="36" data-cz="1.5">Perfil (36 cm)</option>
+        <option data-esp="30" data-cz="1.5">Oblicua (30 cm)</option>
+      </optgroup>
+      <optgroup label="Miembro superior">
+        <option data-esp="16" data-cz="2">Hombro (16 cm)</option>
+        <option data-esp="10" data-cz="2">Húmero (10 cm)</option>
+        <option data-esp="8" data-cz="2">Codo (8 cm)</option>
+        <option data-esp="8" data-cz="2">Antebrazo (8 cm)</option>
+        <option data-esp="5" data-cz="2">Muñeca Frente (5 cm)</option>
+        <option data-esp="7" data-cz="2">Muñeca Perfil (7 cm)</option>
+        <option data-esp="4" data-cz="2">Mano Frente (4 cm)</option>
+        <option data-esp="6" data-cz="2">Mano Oblicua (6 cm)</option>
+        <option data-esp="3" data-cz="2">Dedos (3 cm)</option>
+      </optgroup>
+      <optgroup label="Miembro inferior">
+        <option data-esp="22" data-cz="1.5">Pelvis Frente (22 cm)</option>
+        <option data-esp="28" data-cz="1.5">Lowenstein Axial (28 cm)</option>
+        <option data-esp="16" data-cz="2">Fémur Frente (16 cm)</option>
+        <option data-esp="18" data-cz="2">Fémur Perfil (18 cm)</option>
+        <option data-esp="10" data-cz="2">Rodilla (10 cm)</option>
+        <option data-esp="10" data-cz="2">Pierna (10 cm)</option>
+        <option data-esp="8" data-cz="2">Tobillo Frente (8 cm)</option>
+        <option data-esp="6" data-cz="2">Tobillo Perfil (6 cm)</option>
+        <option data-esp="5" data-cz="2">Pie Frente (5 cm)</option>
+        <option data-esp="9" data-cz="2">Pie Perfil (9 cm)</option>
+        <option data-esp="7" data-cz="2">Pie Oblicua (7 cm)</option>
+      </optgroup>
+    </select>
 
-      <div>
-        <label>Espesor (cm) — editable</label>
-        <input id="espesor" type="number" step="0.1" min="0" placeholder="Se completará al elegir zona o editá manualmente">
-      </div>
-    </div>
+    <label>Espesor (cm)</label>
+    <input id="espesor" type="number" step="0.1" min="0" placeholder="Automático o editable">
 
-    <div class="row">
-      <div>
-        <label>Constante de film (Cf)</label>
-        <select id="cf">
-          <option value="23">Kodak (23)</option>
-          <option value="25">Agfa (25)</option>
-          <option value="28">Gevaert (28)</option>
-          <option value="29">Ferrania (29)</option>
-          <option value="30">Ilford (30)</option>
-          <option value="20">Dupont (20)</option>
-          <option value="25">Ansco (25)</option>
-        </select>
-      </div>
+    <label>Constante de film (Cf)</label>
+    <select id="cf">
+      <option value="20">Dupont (20)</option>
+      <option value="23">Kodak (23)</option>
+      <option value="25">Agfa (25)</option>
+      <option value="28">Gevaert (28)</option>
+      <option value="29">Ferrania (29)</option>
+      <option value="30">Ilford (30)</option>
+    </select>
 
-      <div>
-        <label>Constante de zona (Cz)</label>
-        <select id="cz">
-          <option value="0.2">Tórax / parénquima (0.2)</option>
-          <option value="1.5">Abdomen (1.5)</option>
-          <option value="2">Tejido óseo (2)</option>
-        </select>
-      </div>
-    </div>
+    <label>Constante de zona (Cz)</label>
+    <select id="cz">
+      <option value="0.2">Tórax (0.2)</option>
+      <option value="1.5">Abdomen (1.5)</option>
+      <option value="2">Hueso (2)</option>
+    </select>
 
-    <div class="row">
-      <div>
-        <label>Edad (años)</label>
-        <input id="edad" type="number" min="0" step="1" value="30">
-      </div>
+    <label>Edad (años)</label>
+    <input id="edad" type="number" min="0" step="1" value="30">
 
-      <div>
-        <label>Tez</label>
-        <select id="tez">
-          <option value="normal">Normal</option>
-          <option value="albina">Albina (−10% kV)</option>
-          <option value="morena">Morena (+10% kV)</option>
-        </select>
-      </div>
-    </div>
+    <label>Tez</label>
+    <select id="tez">
+      <option value="normal">Normal</option>
+      <option value="albina">Albina (−10% kV)</option>
+      <option value="morena">Morena (+10% kV)</option>
+    </select>
 
-    <div class="row">
-      <div>
-        <label>Yeso</label>
-        <select id="yeso">
-          <option value="ninguno">Ninguno</option>
-          <option value="fresco">Yeso fresco &lt;24 h (+10% kV)</option>
-          <option value="seco">Yeso seco ≥24 h (+5% kV)</option>
-        </select>
-      </div>
+    <label>Yeso</label>
+    <select id="yeso">
+      <option value="ninguno">Ninguno</option>
+      <option value="fresco">Fresco (&lt;24h) (+10%)</option>
+      <option value="seco">Seco (&gt;24h) (+5%)</option>
+    </select>
 
-      <div>
-        <label>Antidifusor</label>
-        <select id="antidif">
-          <option value="si">Sí</option>
-          <option value="no">No (mA ÷ 3)</option>
-        </select>
-      </div>
-    </div>
+    <label>Antidifusor</label>
+    <select id="antidif">
+      <option value="si">Sí</option>
+      <option value="no">No (mA ÷ 3)</option>
+    </select>
 
-    <div class="row">
-      <div>
-        <label>Película sensible al verde</label>
-        <select id="verde">
-          <option value="no">No</option>
-          <option value="si">Sí (mA ÷ 2)</option>
-        </select>
-      </div>
+    <label>Película sensible al verde</label>
+    <select id="verde">
+      <option value="no">No</option>
+      <option value="si">Sí (mA ÷ 2)</option>
+    </select>
 
-      <div>
-        <label>Distancia foco-película (cm)</label>
-        <select id="dist">
-          <option value="50">50</option>
-          <option value="63">63</option>
-          <option value="75">75</option>
-          <option value="90">90</option>
-          <option value="100">100</option>
-          <option value="122" selected>122</option>
-          <option value="150">150</option>
-          <option value="180">180</option>
-        </select>
-      </div>
-    </div>
+    <label>Distancia foco-película (cm)</label>
+    <select id="dist">
+      <option value="122" selected>122</option>
+      <option value="150">150</option>
+      <option value="180">180</option>
+    </select>
 
-    <div class="row">
-      <div>
-        <label>Rendimiento del equipo (mAe)</label>
-        <input id="rend" type="number" min="1" step="1" value="300">
-      </div>
+    <label>Rendimiento (mAe)</label>
+    <input id="rend" type="number" value="300">
 
-      <div style="align-self:end">
-        <button id="calcBtn">Calcular</button>
-      </div>
-    </div>
+    <button id="calcBtn">Calcular</button>
 
     <div id="error" class="error" style="display:none"></div>
     <div id="out" class="result" style="display:none"></div>
   </div>
 
 <script>
-  // Distancia: factor según tabla (tomados del PDF; si necesitás otros, los ajusto)
-  const distFactors = {
-    50: 1.00,
-    63: 1.00,
-    75: 1.44,
-    90: 1.00,
-    100:1.00,
-    122:1.00,
-    150:1.44,
-    180:2.18
-  };
-
-  // auto-complete espesor & cz al elegir zona
-  document.getElementById('zona').addEventListener('change', function(){
-    const opt = this.options[this.selectedIndex];
-    if(!opt || !opt.dataset) return;
-    const esp = opt.dataset.esp;
-    const cz  = opt.dataset.cz;
-    if(esp) document.getElementById('espesor').value = esp;
-    if(cz)  document.getElementById('cz').value = cz;
+  const distFactors = {122:1,150:1.44,180:2.18};
+  document.getElementById('zona').addEventListener('change',e=>{
+    const opt=e.target.selectedOptions[0];
+    if(opt){document.getElementById('espesor').value=opt.dataset.esp||'';
+            document.getElementById('cz').value=opt.dataset.cz||'2';}
   });
-
-  function showError(msg){
-    const e = document.getElementById('error');
-    e.style.display = 'block';
-    e.textContent = msg;
-    document.getElementById('out').style.display = 'none';
-  }
-  function clearError(){
-    const e = document.getElementById('error');
-    e.style.display = 'none';
-    e.textContent = '';
-  }
-
-  function calcularKV(esp, Cf, tez, yeso){
-    let kv = (esp * 2) + Cf;
-    if(tez === 'albina') kv *= 0.9;
-    if(tez === 'morena') kv *= 1.1;
-    if(yeso === 'fresco') kv *= 1.1;
-    if(yeso === 'seco') kv *= 1.05;
-    return kv;
-  }
-
-  function ajustarMA(ma, edad, antidif, verde, dist){
-    let val = ma;
-    if(edad <= 5) val *= 0.9;
-    else if(edad <= 15) val *= 0.95;
-    else if(edad <= 50) val *= 1.0;
-    else if(edad <= 70) val *= 0.95;
-    else val *= 0.9;
-
-    if(antidif === 'no') val /= 3;
-    if(verde === 'si') val /= 2;
-
-    const f = distFactors[dist] || 1.0;
-    val *= f;
-    return val;
-  }
-
-  document.getElementById('calcBtn').addEventListener('click', function(){
+  const showError=msg=>{const e=document.getElementById('error');e.style.display='block';e.textContent=msg;document.getElementById('out').style.display='none';};
+  const clearError=()=>{const e=document.getElementById('error');e.style.display='none';e.textContent='';};
+  const calcularKV=(esp,Cf,tez,yeso)=>{let kv=(esp*2)+Cf;if(tez==='albina')kv*=0.9;if(tez==='morena')kv*=1.1;if(yeso==='fresco')kv*=1.1;if(yeso==='seco')kv*=1.05;return kv;};
+  const ajustarMA=(ma,edad,antid,verde,dist)=>{let val=ma;if(edad<=5)val*=0.9;else if(edad<=15)val*=0.95;else if(edad<=50)val*=1;else if(edad<=70)val*=0.95;else val*=0.9;if(antid==='no')val/=3;if(verde==='si')val/=2;val*=(distFactors[dist]||1);return val;};
+  document.getElementById('calcBtn').addEventListener('click',()=>{
     clearError();
-
-    // leer entradas con validación
-    const espIn  = parseFloat(document.getElementById('espesor').value);
-    const Cf     = parseFloat(document.getElementById('cf').value);
-    const Cz     = parseFloat(document.getElementById('cz').value);
-    const edad   = parseFloat(document.getElementById('edad').value);
-    const tez    = document.getElementById('tez').value;
-    const yeso   = document.getElementById('yeso').value;
-    const antid  = document.getElementById('antidif').value;
-    const verde  = document.getElementById('verde').value;
-    const dist   = parseInt(document.getElementById('dist').value,10);
-    const rend   = parseFloat(document.getElementById('rend').value);
-
-    if(!espIn || espIn <= 0){ showError('Por favor ingresa un espesor válido (mayor que 0).'); return; }
-    if(!Cf && Cf !== 0){ showError('Falta la constante de film (Cf).'); return; }
-    if(!Cz && Cz !== 0){ showError('Falta la constante de zona (Cz).'); return; }
-    if(!rend || rend <= 0){ showError('Ingresa un rendimiento de equipo (mAe) válido.'); return; }
-
-    // kV
-    const kv = calcularKV(espIn, Cf, tez, yeso);
-
-    // mA base
-    const maBase = kv * Cz;
-
-    // mA ajustada
-    const ma = ajustarMA(maBase, edad, antid, verde, dist);
-
-    // tiempo
-    const t = ma / rend;
-
-    // mostrar
-    const out = document.getElementById('out');
-    out.style.display = 'block';
-    out.innerHTML = `<strong>Resultados</strong>
-      <div>kV = <strong>${kv.toFixed(2)}</strong></div>
-      <div>mA (resultado) = <strong>${ma.toFixed(2)}</strong></div>
-      <div>Tiempo t = <strong>${t.toFixed(3)}</strong> s</div>`;
-
+    const esp=parseFloat(document.getElementById('espesor').value);
+    const Cf=parseFloat(document.getElementById('cf').value);
+    const Cz=parseFloat(document.getElementById('cz').value);
+    const edad=parseFloat(document.getElementById('edad').value);
+    const tez=document.getElementById('tez').value;
+    const yeso=document.getElementById('yeso').value;
+    const antid=document.getElementById('antidif').value;
+    const verde=document.getElementById('verde').value;
+    const dist=parseInt(document.getElementById('dist').value);
+    const rend=parseFloat(document.getElementById('rend').value);
+    if(!esp||esp<=0){showError('Ingrese un espesor válido.');return;}
+    if(!Cf){showError('Seleccione constante de film.');return;}
+    if(!Cz){showError('Seleccione constante de zona.');return;}
+    if(!rend||rend<=0){showError('Ingrese rendimiento válido.');return;}
+    const kv=calcularKV(esp,Cf,tez,yeso);
+    const maBase=kv*Cz;
+    const ma=ajustarMA(maBase,edad,antid,verde,dist);
+    const t=ma/rend;
+    const out=document.getElementById('out');
+    out.style.display='block';
+    out.innerHTML=`<strong>Resultados</strong><div>kV = <strong>${kv.toFixed(2)}</strong></div><div>mA = <strong>${ma.toFixed(2)}</strong></div><div>t = <strong>${t.toFixed(3)}</strong> s</div>`;
   });
 </script>
-
 </body>
 </html>
